@@ -173,9 +173,8 @@ sudo pacman -S --noconfirm --needed \
   mate-icon-theme-faenza \
   rustdesk-bin \
   stacer-bin \
-  sinergia-dd-burner \
   sinergia-appimage-manager \
-  sinergia-reflector-top \
+  sinergia-welcome \
   sinergia-keyring \
   yay \
   os-prober
