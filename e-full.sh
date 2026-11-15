@@ -670,6 +670,33 @@ rm -f "$GREETER_TMP"
 
 rm -rf "$LOOK_TMP"
 
+# ==========================================
+# 7.7 INICIAR SINERGIA-WELCOME AL ENTRAR A LA SESIÓN
+# ==========================================
+echo "==> Configurando sinergia-welcome para que se inicie por defecto..."
+
+WELCOME_AUTOSTART="/etc/xdg/autostart/sinergia-welcome.desktop"
+WELCOME_BIN=$(command -v sinergia-welcome || true)
+
+if [ -z "$WELCOME_BIN" ]; then
+    echo "==> Aviso: no se encontró el ejecutable sinergia-welcome; se omite el autostart."
+elif [ -f "$WELCOME_AUTOSTART" ]; then
+    echo "==> El paquete ya trae su autostart ($WELCOME_AUTOSTART); no se modifica."
+else
+    sudo tee "$WELCOME_AUTOSTART" > /dev/null << EOF
+[Desktop Entry]
+Type=Application
+Name=Sinergia Welcome
+Name[es]=Bienvenida de Sinergia
+Comment=Pantalla de bienvenida de Sinergia
+Exec=$WELCOME_BIN
+Icon=sinergia-welcome
+Terminal=false
+X-GNOME-Autostart-enabled=true
+EOF
+    sudo chmod 644 "$WELCOME_AUTOSTART"
+fi
+
 
 # ==========================================
 # 8. LIMPIEZA Y REINICIO
